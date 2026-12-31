@@ -125,7 +125,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  Trigger["触发点:\n  · 用户托盘菜单 "循环预设" → OmenKey pipe\n  · SettingsPage 用户切换\n  · AutomationProcessor 自动条件触发\n  · Resume 后 OnPowerChange → RestorePowerConfig"]
+  Trigger["触发点:\n  · 用户托盘菜单 #quot;循环预设#quot; → OmenKey pipe\n  · SettingsPage 用户切换\n  · AutomationProcessor 自动条件触发\n  · Resume 后 OnPowerChange → RestorePowerConfig"]
   Trigger --> Switch["PresetManager.SwitchPreset(preset)\n· 1.1 用 ApplyPresetData 同步 ConfigService 字段\n· 1.2 仅 custom preset 再覆盖\n· 发出 OnPresetChanged (Dispatcher.Invoke)"]
 
   Switch --> Apply["PresetManager.ApplyPresetHardware()\n单 ThreadPool.QueueUserWorkItem\n原子化硬件写入"]
